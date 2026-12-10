@@ -8,12 +8,23 @@
 .dgp .dgp-title{font-family:'Pragmatica Ext DG','Neue Montreal',sans-serif!important;font-weight:700;font-size:26px;line-height:1.1;letter-spacing:-.5px!important;text-transform:uppercase;margin:0}
 .dgp-tabs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 16px 12px;scrollbar-width:none}
 .dgp-tabs::-webkit-scrollbar{display:none}
-.dgp .dgp-tab{flex:1 0 170px;scroll-snap-align:start;text-align:left;cursor:pointer;border:1px solid #000;border-radius:14px;background:#fff;color:#000!important;padding:16px 16px 14px;transition:background .2s,transform .2s;font:inherit}
-.dgp .dgp-tab:hover{transform:translateY(-2px)}
-.dgp .dgp-tab[aria-selected="true"]{background:#e2ff66}
-.dgp .dgp-tab.gift[aria-selected="true"]{background:#C8102E;color:#fff!important;border-color:#C8102E}
-.dgp .dgp-tab .dgp-price{display:block;font-family:'Pragmatica Ext DG','Neue Montreal',sans-serif!important;font-weight:700;font-size:22px;line-height:1.05;letter-spacing:-.5px!important;text-transform:uppercase}
-.dgp .dgp-tab .dgp-what{display:block;font-size:13px;margin-top:6px;line-height:1.25;opacity:.85}
+.dgp .dgp-tab{position:relative;flex:1 0 200px;scroll-snap-align:start;text-align:left;cursor:pointer;border:0;border-radius:14px;padding:18px 18px 16px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;font:inherit;opacity:.55;transition:opacity .2s,transform .2s,box-shadow .2s}
+.dgp .dgp-tab:hover{opacity:.85;transform:translateY(-2px)}
+.dgp .dgp-tab[aria-selected="true"]{opacity:1;transform:translateY(-4px);box-shadow:0 10px 22px rgba(0,0,0,.18)}
+.dgp .dgp-tab[aria-selected="true"]::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-9px;border-left:9px solid transparent;border-right:9px solid transparent;border-top:9px solid var(--dgp-bg)}
+.dgp .dgp-tab *{color:inherit!important}
+.dgp .dgp-tab.c-lima{--dgp-bg:#e2ff66;background:#e2ff66;color:#000!important}
+.dgp .dgp-tab.c-negro{--dgp-bg:#000;background:#000;color:#fff!important}
+.dgp .dgp-tab.c-rojo{--dgp-bg:#C8102E;background:#C8102E;color:#fff!important}
+.dgp .dgp-tab .dgp-kicker{display:block;font-size:12px;letter-spacing:.6px;text-transform:uppercase;font-weight:500;opacity:.85}
+.dgp .dgp-tab .dgp-price{display:block;font-family:'Pragmatica Ext DG','Neue Montreal',sans-serif!important;font-weight:700;font-size:30px;line-height:1;letter-spacing:-1px!important;margin:10px 0 8px}
+.dgp .dgp-tab .dgp-what{display:block;font-size:14px;line-height:1.3}
+.dgp .dgp-tab .dgp-cta{align-self:flex-start;margin-top:16px;font-size:13px;font-weight:400;border:1px solid currentColor;border-radius:40px;padding:6px 13px}
+.dgp .dgp-tab[aria-selected="true"] .dgp-cta{background:currentColor}
+.dgp .dgp-tab.c-lima[aria-selected="true"] .dgp-cta span{color:#e2ff66!important}
+.dgp .dgp-tab.c-negro[aria-selected="true"] .dgp-cta span{color:#000!important}
+.dgp .dgp-tab.c-rojo[aria-selected="true"] .dgp-cta span{color:#C8102E!important}
+.dgp-tabs{padding-bottom:22px!important}
 .dgp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:8px 16px 0;min-height:320px}
 .dgp-item{display:block;text-decoration:none!important;color:#000!important;border-radius:12px;overflow:hidden;background:#fff}
 .dgp-item .dgp-img{position:relative;display:block;aspect-ratio:1/1;background:#f1f1f1;overflow:hidden}
@@ -31,8 +42,8 @@
 .dgp-empty{grid-column:1/-1;text-align:center;padding:40px 0;opacity:.7}
 @media(max-width:767px){
   .dgp .dgp-title{font-size:20px}
-  .dgp .dgp-tab{flex:0 0 46vw;padding:12px 12px 11px}
-  .dgp .dgp-tab .dgp-price{font-size:18px}
+  .dgp .dgp-tab{flex:0 0 58vw;min-height:160px;padding:14px}
+  .dgp .dgp-tab .dgp-price{font-size:24px}
   .dgp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 }
 </style>
@@ -50,11 +61,11 @@
 
   /* ===== EDITAR ACÁ: pestañas (dirección de la categoría, título, bajada) ===== */
   var TABS=[
-    {url:'/regalos-hasta-35-000/', t:'Hasta $35.000', d:'Vedetinas y accesorios'},
-    {url:'/regalos-hasta-50-000/', t:'Hasta $50.000', d:'Tops para armar su conjunto'},
-    {url:'/regalos-hasta-65-000/', t:'Hasta $65.000', d:'Sungas y shorts para él'},
-    {url:'/regalos-especiales/',   t:'Especiales',   d:'Enterizas para todo el verano'},
-    {url:'/gift-cards/',           t:'Gift card',    d:'¿No sabés el talle?', gift:true}
+    {url:'/regalos-hasta-35-000/', k:'Regalos',            t:'Hasta $35.000',      d:'Vedetinas, cuellos y mangas térmicas', c:'lima'},
+    {url:'/regalos-hasta-50-000/', k:'Regalos',            t:'Hasta $50.000',      d:'Tops para armar su conjunto',          c:'negro'},
+    {url:'/regalos-hasta-65-000/', k:'Regalos',            t:'Hasta $65.000',      d:'Sungas y shorts para él',              c:'rojo'},
+    {url:'/regalos-especiales/',   k:'Para lucirte',       t:'Regalos especiales', d:'Enterizas clásicas y evolutivas',      c:'lima'},
+    {url:'/gift-cards/',           k:'¿No sabés el talle?', t:'Gift card',         d:'Que elija quien la recibe',            c:'negro', gift:true}
   ];
   var MAX=8; /* productos por pestaña */
   /* ===== FIN DE LO EDITABLE ===== */
@@ -104,13 +115,13 @@
     tabs.querySelectorAll('.dgp-tab').forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false');});
     var t=TABS[i];
     more.href=t.url+(t.gift?'':'?sort_by=best-selling');
-    more.textContent=t.gift?'Ver gift cards':'Ver todos los regalos '+(t.t.indexOf('$')>-1?t.t.toLowerCase():'especiales');
+    more.textContent=t.gift?'Ver gift cards':'Ver todos los '+(t.t.indexOf('$')>-1?'regalos '+t.t.toLowerCase():t.t.toLowerCase());
     if(!cache[i])skel();
     load(i).then(function(l){ if(cur===i)render(l); }).catch(function(){ if(cur===i)render([]); });
   }
   TABS.forEach(function(t,i){
-    var b=document.createElement('button'); b.type='button'; b.className='dgp-tab'+(t.gift?' gift':''); b.setAttribute('role','tab');
-    b.innerHTML='<span class="dgp-price">'+esc(t.t)+'</span><span class="dgp-what">'+esc(t.d)+'</span>';
+    var b=document.createElement('button'); b.type='button'; b.className='dgp-tab c-'+t.c; b.setAttribute('role','tab');
+    b.innerHTML='<span><span class="dgp-kicker">'+esc(t.k)+'</span><span class="dgp-price">'+esc(t.t)+'</span><span class="dgp-what">'+esc(t.d)+'</span></span><span class="dgp-cta"><span>Ver regalos ↓</span></span>';
     b.addEventListener('click',function(){select(i);});
     tabs.appendChild(b);
   });
