@@ -34,14 +34,15 @@
 .dgr-progress i{display:block;height:100%;width:0;background:#e2ff66}
 .dgr-prods{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;z-index:3}
 .dgr-prods::-webkit-scrollbar{display:none}
-.dgr-prod{flex:1 0 85%;display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:8px;text-decoration:none!important;color:#000!important;min-width:0}
+.dgr-prod{flex:0 0 86%;display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:8px;text-decoration:none!important;color:#000!important;min-width:0}
 .dgr-prods.one .dgr-prod{flex-basis:100%}
 .dgr-prod img{width:52px;height:52px;border-radius:8px;object-fit:cover;flex:none}
-.dgr-prod .dgr-pinfo{flex:1;min-width:0}
-.dgr-prod .dgr-pname{font-size:13px;line-height:1.2;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dgr-prod .dgr-price{font-size:13px;margin-top:2px}
+.dgr-prod .dgr-pinfo{flex:1;min-width:0;display:block}
+.dgr-prod .dgr-pname{display:block;font-size:13px;line-height:1.2;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dgr-prod .dgr-price{display:block;font-size:14px;font-weight:700;margin-top:3px;min-height:17px}
+.dgr-prod .dgr-price s{font-weight:400}
 .dgr-prod .dgr-price s{opacity:.5;margin-left:6px;font-size:12px}
-.dgr-prod .dgr-cta{flex:none;font-size:12px;border:1px solid #000;border-radius:40px;padding:7px 12px;font-weight:400;white-space:nowrap}
+.dgr-prod .dgr-cta{flex:none;font-size:12px;border:1px solid #000;border-radius:40px;padding:6px 10px;font-weight:400;white-space:nowrap}
 .dgr-modal.open{gap:28px}
 .dgr-nav{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .dgr-nav svg{width:18px;height:18px;fill:none;stroke:#000;stroke-width:2}
@@ -129,6 +130,8 @@
 
   root.querySelector('.dgr-arrow.prev').onclick=function(){track.scrollBy({left:-track.clientWidth*.8,behavior:'smooth'});};
   root.querySelector('.dgr-arrow.next').onclick=function(){track.scrollBy({left:track.clientWidth*.8,behavior:'smooth'});};
+  function arrows(){ var o=track.scrollWidth>track.clientWidth+4; root.querySelectorAll('.dgr-arrow').forEach(function(a){a.style.visibility=o?'visible':'hidden';}); }
+  arrows(); window.addEventListener('resize',arrows);
 
   /* Visor */
   var m = document.createElement('div');
@@ -166,7 +169,7 @@
     var pr=mv.play(); if(pr&&pr.catch)pr.catch(function(){ setMute(true); mv.play(); });
     prods.className='dgr-prods'+(r.productos.length===1?' one':'');
     prods.innerHTML = r.productos.map(function(p){
-      return '<a class="dgr-prod" href="'+url(p.h)+'"><img src="'+IMG+p.img+'" alt=""><span class="dgr-pinfo"><span class="dgr-pname">'+esc(p.n)+'</span><span class="dgr-price" data-h="'+p.h+'"></span></span><span class="dgr-cta">Ver producto</span></a>';
+      return '<a class="dgr-prod" href="'+url(p.h)+'"><img src="'+IMG+p.img+'" alt=""><span class="dgr-pinfo"><span class="dgr-pname">'+esc(p.n)+'</span><span class="dgr-price" data-h="'+p.h+'"></span></span><span class="dgr-cta">Ver ›</span></a>';
     }).join('');
     prods.querySelectorAll('.dgr-price').forEach(function(el){fillPrice(el.getAttribute('data-h'),el);});
     wa.href='https://wa.me/?text='+encodeURIComponent('Mirá esta malla de D\'AGUA 👉 '+location.origin+url(r.productos[0].h));
