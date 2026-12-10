@@ -1,0 +1,204 @@
+<!-- D'AGUA — CARRUSEL DE REELS (best sellers). Videos en GitHub: daguamallas/fuentes-dagua-tiendanube/reels -->
+<style>
+@font-face{font-family:'Pragmatica Ext DG';src:url('https://cdn.jsdelivr.net/gh/daguamallas/fuentes-dagua-tiendanube@main/fonnts.com-Pragmatica_Ext_Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+.dgr{padding:36px 0 28px;color:#000}
+.dgr .dgr-head{text-align:center;padding:0 16px;margin-bottom:18px}
+.dgr .dgr-title{font-family:'Pragmatica Ext DG','Neue Montreal',sans-serif!important;font-weight:700;font-size:26px;line-height:1.1;letter-spacing:-.5px!important;text-transform:uppercase;margin:0 0 6px}
+.dgr .dgr-sub{font-size:14px;margin:0;opacity:.75}
+.dgr-wrap{position:relative;max-width:1300px;margin:0 auto}
+.dgr-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dgr-track::-webkit-scrollbar{display:none}
+.dgr-card{flex:0 0 220px;aspect-ratio:9/16;position:relative;border-radius:14px;overflow:hidden;background:#111;scroll-snap-align:start;cursor:pointer;border:0;padding:0}
+.dgr-card video{width:100%;height:100%;object-fit:cover;display:block}
+.dgr-card .dgr-play{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+.dgr-card .dgr-play svg{width:14px;height:14px;fill:#fff;margin-left:2px}
+.dgr-card .dgr-tag{position:absolute;left:8px;right:8px;bottom:8px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);border-radius:10px;padding:6px;text-align:left}
+.dgr-card .dgr-tag img{width:34px;height:34px;border-radius:6px;object-fit:cover;flex:none}
+.dgr-card .dgr-tag span{font-size:12px;line-height:1.2;color:#000}
+.dgr-card .dgr-tag b{display:block;font-weight:700}
+.dgr-arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid #000;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.dgr-arrow svg{width:16px;height:16px}
+.dgr-arrow.prev{left:-6px}.dgr-arrow.next{right:-6px}
+@media(max-width:767px){.dgr-card{flex-basis:44vw}.dgr-arrow{display:none}.dgr .dgr-title{font-size:20px}}
+@media(min-width:1100px){.dgr-track{justify-content:center}}
+
+/* VISOR */
+.dgr-modal{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center}
+.dgr-modal.open{display:flex}
+.dgr-stage{position:relative;height:min(88vh,820px);aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000}
+.dgr-stage video{width:100%;height:100%;object-fit:cover;display:block}
+.dgr-btn{position:absolute;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;padding:0}
+.dgr-btn svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2}
+.dgr-mute{top:12px;left:12px}.dgr-close{top:12px;right:12px}.dgr-wa{right:12px;bottom:130px}
+.dgr-progress{position:absolute;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.25);z-index:3}
+.dgr-progress i{display:block;height:100%;width:0;background:#e2ff66}
+.dgr-prods{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;z-index:3}
+.dgr-prods::-webkit-scrollbar{display:none}
+.dgr-prod{flex:1 0 85%;display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:8px;text-decoration:none!important;color:#000!important;min-width:0}
+.dgr-prods.one .dgr-prod{flex-basis:100%}
+.dgr-prod img{width:52px;height:52px;border-radius:8px;object-fit:cover;flex:none}
+.dgr-prod .dgr-pinfo{flex:1;min-width:0}
+.dgr-prod .dgr-pname{font-size:13px;line-height:1.2;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dgr-prod .dgr-price{font-size:13px;margin-top:2px}
+.dgr-prod .dgr-price s{opacity:.5;margin-left:6px;font-size:12px}
+.dgr-prod .dgr-cta{flex:none;font-size:12px;border:1px solid #000;border-radius:40px;padding:7px 12px;font-weight:400;white-space:nowrap}
+.dgr-modal.open{gap:28px}
+.dgr-nav{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.dgr-nav svg{width:18px;height:18px;fill:none;stroke:#000;stroke-width:2}
+.dgr-nav[disabled]{opacity:.3;cursor:default}
+@media(max-width:767px){
+ .dgr-stage{height:100%;width:100%;aspect-ratio:auto;border-radius:0}
+ .dgr-nav{display:none}
+ .dgr-prod{flex-basis:88%}
+}
+</style>
+
+<section class="dgr" id="dgr">
+  <div class="dgr-head">
+    <h2 class="dgr-title">Los best sellers en acción</h2>
+    <p class="dgr-sub">Tocá un video para verlo con sonido 🔊</p>
+  </div>
+  <div class="dgr-wrap">
+    <button class="dgr-arrow prev" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="dgr-track"></div>
+    <button class="dgr-arrow next" type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+<script>
+(function(){
+  if (window.__dgrInit) return; window.__dgrInit = true;
+
+  /* ===== EDITAR ACÁ: videos y productos de cada reel =====
+     video: nombre del archivo en la carpeta "reels" del GitHub
+     productos: dirección del producto (lo que va después de /productos/) y nombre corto */
+  var BASE = 'https://cdn.jsdelivr.net/gh/daguamallas/fuentes-dagua-tiendanube@main/reels/';
+  var IMG = 'https://acdn-us.mitiendanube.com/stores/938/033/products/';
+  var REELS = [
+    { video:'margaritas', productos:[
+      {h:'malla-parte-superior-top-bretel-fino-sin-cordon-flores-naranjas-1biu5', n:'Top Bretel Fino · Margaritas', img:'72ee02a5-706a-4082-b0a2-032c68e35024-9efbbce8d08299f52d17933087927554-640-0.webp'},
+      {h:'vedetina-con-cordon-flores-naranjas-1rbwi', n:'Vedetina con Cordón · Margaritas', img:'generated-image-october-29-2026-12_36pm-083235193a71a79b4717932882768974-640-0.webp'} ]},
+    { video:'ondas-rosas', productos:[
+      {h:'malla-parte-superior-top-bretel-fino-sin-cordon-ondas-rosas-1iltc', n:'Top Bretel Fino · Ondas Rosa', img:'top-deportivo-psicodalico-daagua-1-7f46bb3df7d07e413d17934040861736-640-0.webp'},
+      {h:'vedetina-con-cordon-ondas-rosas-b2fe5', n:'Vedetina con Cordón · Ondas Rosa', img:'45830c40-f1aa-4aae-a0a3-5839f3abdd74-930a08e67eff80f76917932394343479-640-0.webp'} ]},
+    { video:'cuadrille-negro', productos:[
+      {h:'malla-parte-superior-top-bretel-fino-sin-cordon-cuadriculado-negro-y-blanco-5pc3i', n:'Top Bretel Fino · Cuadrillé Negro', img:'top-deportivo-a-cuadros-con-detalles-rosados-e0f212dbeb336ac1c817933687134593-640-0.webp'},
+      {h:'vedetina-con-cordon-cuadrille-negro-xkcy0', n:'Vedetina con Cordón · Cuadrillé Negro', img:'47b2081f-b975-495b-a4f0-ae78a3928ef5-948075cfcbc945003517932870865011-640-0.webp'} ]},
+    { video:'sunga-ancha-cuadrille-negro', productos:[
+      {h:'sunga-ancha-cuadriculado-negro-kistk', n:'Sunga Ancha · Cuadrillé Negro', img:'catalogo-de-traje-de-baao-a-cuadros-99c79ad5205d0413ba17931563302362-640-0.webp'} ]},
+    { video:'sunga-fina-marea-azul', productos:[
+      {h:'sunga-fina-olas-azul-17m2u', n:'Sunga Fina · Marea Azul', img:'fb9ab58a-0dc5-4244-bc70-1db580eff4d1-495e5bd8d456bec4ba17933997548490-640-0.webp'} ]}
+  ];
+  /* ===== FIN DE LO EDITABLE ===== */
+
+  var root = document.getElementById('dgr'); if (!root) return;
+  var track = root.querySelector('.dgr-track');
+  var ICON = {
+    play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+    muted:'<svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>',
+    sound:'<svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>',
+    close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    prev:'<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',
+    next:'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
+    wa:'<svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1.1L4 20z"/></svg>'
+  };
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function url(h){return '/productos/'+h+'/';}
+
+  /* Tarjetas del carrusel */
+  REELS.forEach(function(r,i){
+    var p = r.productos[0];
+    var b = document.createElement('button');
+    b.type='button'; b.className='dgr-card'; b.setAttribute('aria-label','Ver video '+p.n);
+    b.innerHTML = '<video muted loop playsinline preload="none" poster="'+BASE+r.video+'.jpg" data-src="'+BASE+r.video+'.mp4"></video>'+
+      '<span class="dgr-play">'+ICON.play+'</span>'+
+      '<span class="dgr-tag"><img loading="lazy" src="'+IMG+p.img+'" alt=""><span><b>'+esc(p.n.split(' · ')[1]||p.n)+'</b>'+(r.productos.length>1?'Ver conjunto':'Ver producto')+'</span></span>';
+    b.addEventListener('click',function(){openAt(i);});
+    track.appendChild(b);
+  });
+
+  /* Reproducir mudo solo lo que está en pantalla */
+  var cards = track.querySelectorAll('video');
+  function load(v){ if(!v.src){ v.src=v.getAttribute('data-src'); } }
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+      var v=e.target; if(e.isIntersecting){ load(v); var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){}); } else { v.pause(); }
+    });},{threshold:.4});
+    cards.forEach(function(v){io.observe(v);});
+  } else { cards.forEach(function(v){load(v); v.play();}); }
+
+  root.querySelector('.dgr-arrow.prev').onclick=function(){track.scrollBy({left:-track.clientWidth*.8,behavior:'smooth'});};
+  root.querySelector('.dgr-arrow.next').onclick=function(){track.scrollBy({left:track.clientWidth*.8,behavior:'smooth'});};
+
+  /* Visor */
+  var m = document.createElement('div');
+  m.className='dgr-modal'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
+  m.innerHTML = '<button class="dgr-nav prev" type="button" aria-label="Video anterior">'+ICON.prev+'</button>'+
+    '<div class="dgr-stage"><div class="dgr-progress"><i></i></div>'+
+    '<video playsinline loop></video>'+
+    '<button class="dgr-btn dgr-mute" type="button" aria-label="Sonido">'+ICON.sound+'</button>'+
+    '<button class="dgr-btn dgr-close" type="button" aria-label="Cerrar">'+ICON.close+'</button>'+
+    '<a class="dgr-btn dgr-wa" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp">'+ICON.wa+'</a>'+
+    '<div class="dgr-prods"></div></div>'+
+    '<button class="dgr-nav next" type="button" aria-label="Video siguiente">'+ICON.next+'</button>';
+  document.body.appendChild(m);
+  var mv=m.querySelector('video'), prods=m.querySelector('.dgr-prods'), bar=m.querySelector('.dgr-progress i');
+  var muteBtn=m.querySelector('.dgr-mute'), wa=m.querySelector('.dgr-wa');
+  var cur=0, muted=false, priceCache={};
+
+  function setMute(x){ muted=x; mv.muted=x; muteBtn.innerHTML = x?ICON.muted:ICON.sound; }
+
+  /* Precio en vivo desde la página del producto (siempre actualizado con promos) */
+  function fillPrice(h, el){
+    function put(d){ if(d&&d.p){ el.innerHTML = esc(d.p)+(d.c&&d.c!==d.p?'<s>'+esc(d.c)+'</s>':''); } }
+    if (priceCache[h]) { put(priceCache[h]); return; }
+    fetch(url(h)).then(function(r){return r.text();}).then(function(t){
+      var d=new DOMParser().parseFromString(t,'text/html');
+      var p=d.querySelector('#price_display'), c=d.querySelector('#compare_price_display');
+      var cs=c && !/display:\s*none/.test(c.getAttribute('style')||'') ? c.textContent.trim() : '';
+      priceCache[h]={p:p?p.textContent.trim():'', c:cs}; put(priceCache[h]);
+    }).catch(function(){});
+  }
+
+  function show(i){
+    cur=(i+REELS.length)%REELS.length; var r=REELS[cur];
+    mv.src=BASE+r.video+'.mp4'; mv.poster=BASE+r.video+'.jpg'; mv.muted=muted;
+    var pr=mv.play(); if(pr&&pr.catch)pr.catch(function(){ setMute(true); mv.play(); });
+    prods.className='dgr-prods'+(r.productos.length===1?' one':'');
+    prods.innerHTML = r.productos.map(function(p){
+      return '<a class="dgr-prod" href="'+url(p.h)+'"><img src="'+IMG+p.img+'" alt=""><span class="dgr-pinfo"><span class="dgr-pname">'+esc(p.n)+'</span><span class="dgr-price" data-h="'+p.h+'"></span></span><span class="dgr-cta">Ver producto</span></a>';
+    }).join('');
+    prods.querySelectorAll('.dgr-price').forEach(function(el){fillPrice(el.getAttribute('data-h'),el);});
+    wa.href='https://wa.me/?text='+encodeURIComponent('Mirá esta malla de D\'AGUA 👉 '+location.origin+url(r.productos[0].h));
+  }
+  function openAt(i){
+    cards.forEach(function(v){v.pause();});
+    setMute(false); m.classList.add('open'); document.documentElement.style.overflow='hidden'; show(i);
+  }
+  function close(){
+    m.classList.remove('open'); mv.pause(); mv.removeAttribute('src'); mv.load();
+    document.documentElement.style.overflow='';
+    cards.forEach(function(v){ var rc=v.getBoundingClientRect(); if(v.src && rc.right>0 && rc.left<innerWidth) v.play().catch(function(){}); });
+  }
+  mv.addEventListener('timeupdate',function(){ if(mv.duration) bar.style.width=(mv.currentTime/mv.duration*100)+'%'; });
+  mv.addEventListener('click',function(){ mv.paused?mv.play():mv.pause(); });
+  muteBtn.onclick=function(){setMute(!muted);};
+  m.querySelector('.dgr-close').onclick=close;
+  m.querySelector('.dgr-nav.prev').onclick=function(){show(cur-1);};
+  m.querySelector('.dgr-nav.next').onclick=function(){show(cur+1);};
+  m.addEventListener('click',function(e){ if(e.target===m) close(); });
+  document.addEventListener('keydown',function(e){ if(!m.classList.contains('open'))return;
+    if(e.key==='Escape')close(); else if(e.key==='ArrowLeft')show(cur-1); else if(e.key==='ArrowRight')show(cur+1); });
+
+  /* Deslizar en el celular: izquierda/derecha cambia de video, abajo cierra */
+  var sx=0, sy=0;
+  m.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; sy=e.touches[0].clientY; },{passive:true});
+  m.addEventListener('touchend',function(e){
+    if (e.target.closest && e.target.closest('.dgr-prods')) return;
+    var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+    if (Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)) show(cur+(dx<0?1:-1));
+    else if (dy>90 && Math.abs(dy)>Math.abs(dx)) close();
+    else if (dy<-60 && Math.abs(dy)>Math.abs(dx)) show(cur+1);
+  },{passive:true});
+})();
+</script>
