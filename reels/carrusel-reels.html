@@ -20,7 +20,8 @@
 .dgr-arrow svg{width:16px;height:16px}
 .dgr-arrow.prev{left:-6px}.dgr-arrow.next{right:-6px}
 @media(max-width:767px){.dgr-card{flex-basis:44vw}.dgr-arrow{display:none}.dgr .dgr-title{font-size:20px}}
-@media(min-width:1100px){.dgr-track{justify-content:center}}
+.dgr-track>.dgr-card:first-child{margin-left:auto}.dgr-track>.dgr-card:last-child{margin-right:auto}
+.dgr{width:100%}
 
 /* VISOR */
 .dgr-modal{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center}
