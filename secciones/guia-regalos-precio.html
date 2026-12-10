@@ -1,0 +1,50 @@
+<!-- D'AGUA — GUÍA DE REGALOS POR PRECIO (Navidad). Categorías: Regalos hasta $35.000 / $50.000 / $65.000 / Regalos especiales + Gift cards -->
+<style>
+@font-face{font-family:'Pragmatica Ext DG';src:url('https://cdn.jsdelivr.net/gh/daguamallas/fuentes-dagua-tiendanube@main/fonnts.com-Pragmatica_Ext_Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+.dgp{width:100%;padding:28px 0 20px;color:#000}
+.dgp-head{text-align:center;padding:0 16px;margin-bottom:18px}
+.dgp .dgp-title{font-family:'Pragmatica Ext DG','Neue Montreal',sans-serif!important;font-weight:700;font-size:26px;line-height:1.1;letter-spacing:-.5px!important;text-transform:uppercase;margin:0 0 6px}
+.dgp .dgp-sub{font-size:14px;margin:0;opacity:.75}
+.dgp-grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 10px;scrollbar-width:none}
+.dgp-grid::-webkit-scrollbar{display:none}
+.dgp-card{flex:1 0 200px;scroll-snap-align:start;min-height:230px;border-radius:14px;padding:20px 18px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none!important;transition:transform .2s ease}
+.dgp-card:hover{transform:translateY(-3px)}
+.dgp-card,.dgp-card *{color:inherit!important}
+.dgp-kicker{font-size:12px;letter-spacing:.6px;text-transform:uppercase;font-weight:500;opacity:.85}
+.dgp .dgp-price{font-family:'Pragmatica Ext DG','Neue Montreal',sans-serif!important;font-weight:700;font-size:34px;line-height:1;letter-spacing:-1px!important;margin:10px 0 8px;display:block}
+.dgp-what{font-size:14px;line-height:1.3;display:block}
+.dgp-cta{align-self:flex-start;margin-top:18px;font-size:13px;font-weight:400;border:1px solid currentColor;border-radius:40px;padding:7px 14px}
+.dgp-lima{background:#e2ff66;color:#000}
+.dgp-negro{background:#000;color:#fff}
+.dgp-rojo{background:#C8102E;color:#fff}
+@media(max-width:767px){.dgp-card{flex:0 0 62vw;min-height:200px}.dgp .dgp-title{font-size:20px}.dgp .dgp-price{font-size:28px}}
+</style>
+
+<section class="dgp" id="dgp">
+  <div class="dgp-head">
+    <h2 class="dgp-title">¿Cuánto querés gastar? 🎁</h2>
+    <p class="dgp-sub">Precios de lista · con transferencia te sale hasta 25% menos</p>
+  </div>
+  <div class="dgp-grid">
+    <a class="dgp-card dgp-lima" href="/regalos-hasta-35-000/?sort_by=best-selling">
+      <span><span class="dgp-kicker">Regalos</span><span class="dgp-price">Hasta $35.000</span><span class="dgp-what">Vedetinas, cuellos y mangas térmicas</span></span>
+      <span class="dgp-cta">Ver regalos →</span>
+    </a>
+    <a class="dgp-card dgp-negro" href="/regalos-hasta-50-000/?sort_by=best-selling">
+      <span><span class="dgp-kicker">Regalos</span><span class="dgp-price">Hasta $50.000</span><span class="dgp-what">Tops para armar su conjunto</span></span>
+      <span class="dgp-cta">Ver regalos →</span>
+    </a>
+    <a class="dgp-card dgp-rojo" href="/regalos-hasta-65-000/?sort_by=best-selling">
+      <span><span class="dgp-kicker">Regalos</span><span class="dgp-price">Hasta $65.000</span><span class="dgp-what">Sungas y shorts para él</span></span>
+      <span class="dgp-cta">Ver regalos →</span>
+    </a>
+    <a class="dgp-card dgp-lima" href="/regalos-especiales/?sort_by=best-selling">
+      <span><span class="dgp-kicker">Para lucirte</span><span class="dgp-price">Regalos especiales</span><span class="dgp-what">Enterizas clásicas y evolutivas</span></span>
+      <span class="dgp-cta">Ver regalos →</span>
+    </a>
+    <a class="dgp-card dgp-negro" href="/gift-cards/">
+      <span><span class="dgp-kicker">¿No sabés el talle?</span><span class="dgp-price">Gift card</span><span class="dgp-what">Del monto que quieras, que elija quien la recibe</span></span>
+      <span class="dgp-cta">Ver gift cards →</span>
+    </a>
+  </div>
+</section>
