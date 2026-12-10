@@ -6,11 +6,11 @@
 .dgp{width:100%;padding:28px 0 24px;color:#000}
 .dgp-head{text-align:center;padding:0 16px;margin-bottom:18px}
 .dgp .dgp-title{font-family:'Pragmatica Ext DG','Neue Montreal',sans-serif!important;font-weight:700;font-size:26px;line-height:1.1;letter-spacing:-.5px!important;text-transform:uppercase;margin:0}
-.dgp-tabs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 16px 12px;scrollbar-width:none}
+.dgp-tabs{display:flex;gap:12px;overflow-x:auto;overflow-y:visible;scroll-snap-type:x proximity;padding:14px 16px 26px;margin-top:-10px;scrollbar-width:none;scroll-padding:0 16px}
 .dgp-tabs::-webkit-scrollbar{display:none}
 .dgp .dgp-tab{position:relative;flex:1 0 200px;scroll-snap-align:start;text-align:left;cursor:pointer;border:0;border-radius:14px;padding:18px 18px 16px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;font:inherit;transition:transform .2s,box-shadow .2s}
-.dgp .dgp-tab:hover{transform:translateY(-2px)}
-.dgp .dgp-tab[aria-selected="true"]{transform:translateY(-6px);box-shadow:0 12px 24px rgba(0,0,0,.22)}
+@media(hover:hover){.dgp .dgp-tab:hover{transform:translateY(-2px)}}
+.dgp .dgp-tab[aria-selected="true"]{transform:translateY(-6px);box-shadow:0 8px 14px rgba(0,0,0,.2)}
 .dgp .dgp-tab[aria-selected="true"]::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-9px;border-left:9px solid transparent;border-right:9px solid transparent;border-top:9px solid var(--dgp-bg)}
 .dgp .dgp-tab *{color:inherit!important}
 .dgp .dgp-tab.c-lima{--dgp-bg:#e2ff66;background:#e2ff66;color:#000!important}
@@ -24,8 +24,7 @@
 .dgp .dgp-tab.c-lima[aria-selected="true"] .dgp-cta span{color:#e2ff66!important}
 .dgp .dgp-tab.c-negro[aria-selected="true"] .dgp-cta span{color:#000!important}
 .dgp .dgp-tab.c-rojo[aria-selected="true"] .dgp-cta span{color:#C8102E!important}
-.dgp-tabs{padding-bottom:22px!important}
-.dgp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:8px 16px 0;min-height:320px}
+.dgp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:0 16px;min-height:320px}
 .dgp-item{display:block;text-decoration:none!important;color:#000!important;border-radius:12px;overflow:hidden;background:#fff}
 .dgp-item .dgp-img{position:relative;display:block;aspect-ratio:1/1;background:#f1f1f1;overflow:hidden}
 .dgp-item .dgp-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
